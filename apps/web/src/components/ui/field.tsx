@@ -20,7 +20,7 @@ export function Field({
   className,
   labelAction,
   children,
-}: FieldProps) {
+}: FieldProps): React.ReactElement {
   return (
     <div className={cn("space-y-1.5", className)}>
       <div className="flex items-baseline justify-between gap-2">

@@ -9,7 +9,7 @@ function Separator({
 }: React.HTMLAttributes<HTMLDivElement> & {
   orientation?: "horizontal" | "vertical";
   decorative?: boolean;
-}) {
+}): React.ReactElement {
   return (
     <div
       role={decorative ? "none" : "separator"}

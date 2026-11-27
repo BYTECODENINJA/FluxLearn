@@ -72,7 +72,7 @@ SheetContent.displayName = SheetPrimitive.Content.displayName;
 const SheetHeader = ({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
+}: React.HTMLAttributes<HTMLDivElement>): React.ReactElement => (
   <div
     className={cn("flex flex-col gap-1.5 pr-12 text-left", className)}
     {...props}
@@ -83,7 +83,7 @@ SheetHeader.displayName = "SheetHeader";
 const SheetFooter = ({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
+}: React.HTMLAttributes<HTMLDivElement>): React.ReactElement => (
   <div
     className={cn(
       "mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",

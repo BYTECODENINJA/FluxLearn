@@ -31,7 +31,7 @@ export function Tabs({
   onValueChange,
   className,
   children,
-}: TabsProps) {
+}: TabsProps): React.ReactElement {
   const [internal, setInternal] = React.useState(defaultValue);
   const value = controlled ?? internal;
   const baseId = React.useId();
@@ -57,7 +57,11 @@ interface TabsListProps {
   "aria-label"?: string;
 }
 
-export function TabsList({ className, children, ...rest }: TabsListProps) {
+export function TabsList({
+  className,
+  children,
+  ...rest
+}: TabsListProps): React.ReactElement {
   return (
     <div
       role="tablist"
@@ -81,7 +85,7 @@ export function TabsTrigger({
   className,
   children,
   ...rest
-}: TabsTriggerProps) {
+}: TabsTriggerProps): React.ReactElement {
   const ctx = useTabsContext();
   const active = ctx.value === value;
   return (
@@ -117,7 +121,7 @@ export function TabsContent({
   className,
   children,
   ...rest
-}: TabsContentProps) {
+}: TabsContentProps): React.ReactElement {
   const ctx = useTabsContext();
   const active = ctx.value === value;
   return (

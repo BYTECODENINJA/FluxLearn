@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactElement } from "react";
+
 import { useHydrated } from "@/hooks/use_hydrated";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -31,7 +33,11 @@ function applyTheme(next: ThemeWipe, setTheme: (value: string) => void): void {
   start.call(document, update);
 }
 
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({
+  className,
+}: {
+  className?: string;
+}): ReactElement {
   const { resolvedTheme, setTheme } = useTheme();
   const buttonClass = cn(
     "size-10 rounded-full transition-colors duration-150 ease-out",

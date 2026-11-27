@@ -26,7 +26,11 @@ export interface BadgeProps
     React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof badgeVariants> {}
 
-function Badge({ className, variant, ...props }: BadgeProps) {
+function Badge({
+  className,
+  variant,
+  ...props
+}: BadgeProps): React.ReactElement {
   return (
     <span className={cn(badgeVariants({ variant }), className)} {...props} />
   );
