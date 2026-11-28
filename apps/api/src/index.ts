@@ -5,6 +5,7 @@ import { loadServerEnv } from "@fluxlearn/config/server";
 import { buildApp } from "./app.js";
 import { logger } from "./utils/logger.js";
 import { connectDb, redactUri } from "@fluxlearn/db";
+import { ensureIndexesOnBoot } from "./services/db_indexes.js";
 
 async function main(): Promise<void> {
   const env = loadServerEnv();
@@ -29,6 +30,7 @@ async function main(): Promise<void> {
     process.exit(1);
   });
 
+  void ensureIndexesOnBoot(env);
   const shutdown = (signal: NodeJS.Signals): void => {
     logger.info({ signal }, "shutting down");
     server.close((err) => {
