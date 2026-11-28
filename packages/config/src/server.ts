@@ -31,7 +31,7 @@ const ServerEnvSchema = z.object({
   API_PORT: z.coerce.number().int().positive().default(8080),
   CORS_ORIGIN: z.string().default("http://localhost:3000"),
 
-  MONGODB_URI: z.string().min(1).default("mongodb://localhost:3000"),
+  MONGODB_URI: z.string().min(1).default("mongodb://localhost:27017"),
   DATABASE_URL: z.string().url().optional(),
   GOOGLE_OAUTH_CLIENT_ID: z.string().optional(),
   GOOGLE_OAUTH_CLIENT_SECRET: z.string().optional(),

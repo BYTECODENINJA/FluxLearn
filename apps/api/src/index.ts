@@ -4,9 +4,12 @@ import "./load-env.js"; // must stay first: loads env files before other modules
 import { loadServerEnv } from "@fluxlearn/config/server";
 import { buildApp } from "./app.js";
 import { logger } from "./utils/logger.js";
+import { connectDb, redactUri } from "@fluxlearn/db";
 
 async function main(): Promise<void> {
   const env = loadServerEnv();
+  await connectDb(env.MONGODB_URI);
+  logger.info({ uri: redactUri(env.MONGODB_URI) }, "connected to database");
 
   const app = buildApp(env);
   const server = app.listen(env.API_PORT, () => {

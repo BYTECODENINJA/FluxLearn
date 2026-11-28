@@ -11,6 +11,7 @@ export async function connectDb(
     mongoose.set("strictQuery", true);
     connecting = mongoose.connect(uri, {
       autoIndex: process.env.NODE_ENV !== "production",
+      dbName: "fluxlearn",
       ...options,
     });
   }
@@ -21,6 +22,21 @@ export async function disconnectDb(): Promise<void> {
   if (mongoose.connection.readyState === 0) return;
   await mongoose.disconnect();
   connecting = null;
+}
+
+/**
+ * Redacts credentials from a MongoDB / database connection string so it can be safely logged.
+ */
+export function redactUri(uri: string): string {
+  try {
+    const parsed = new URL(uri);
+    if (parsed.password) {
+      parsed.password = "******";
+    }
+    return parsed.toString();
+  } catch {
+    return uri.replace(/:\/\/([^:]+):([^@]+)@/, "://$1:******@");
+  }
 }
 
 export interface IndexBuildResult {
