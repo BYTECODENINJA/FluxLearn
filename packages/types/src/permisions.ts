@@ -93,7 +93,7 @@ export const permissions = [
 
   //Tenant - Timetable, leave, admisions
   "timetable:read",
-  "timetable:manege",
+  "timetable:manage",
   "leave:request",
   "leave:approve",
   "leave:read:all",
@@ -102,7 +102,7 @@ export const permissions = [
 
   // Tenant ~ library, transport, hostel
   "library:read",
-  "Library:manage",
+  "library:manage",
   "transport:read",
   "transport:manage",
   "hostel:read",
