@@ -6,11 +6,20 @@ import { buildApp } from "./app.js";
 import { logger } from "./utils/logger.js";
 import { connectDb, redactUri } from "@fluxlearn/db";
 import { ensureIndexesOnBoot } from "./services/db_indexes.js";
+import {
+  seedPermissions,
+  seedSuperAdminRole,
+  seedUserRole,
+} from "./services/rbac/seed.js";
 
 async function main(): Promise<void> {
   const env = loadServerEnv();
   await connectDb(env.MONGODB_URI);
   logger.info({ uri: redactUri(env.MONGODB_URI) }, "connected to database");
+
+  //Idempotent: cheap to run on every boot; ensures new permissions ship instantly
+  await seedPermissions();
+  await Promise.all([seedSuperAdminRole(), seedUserRole()]);
 
   const app = buildApp(env);
   const server = app.listen(env.API_PORT, () => {
