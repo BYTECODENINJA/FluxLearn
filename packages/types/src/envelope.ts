@@ -35,6 +35,7 @@ export const ERROR_CODES = [
   "TENANT_MISMATCH",
   "INACTIVE_ACCOUNT",
   "EMAIL_NOT_VERIFIED",
+  "CSRF_INVALID",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

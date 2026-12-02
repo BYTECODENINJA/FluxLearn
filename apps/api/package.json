@@ -22,6 +22,7 @@
     "@fluxlearn/config": "workspace:*",
     "@fluxlearn/types": "workspace:*",
     "@fluxlearn/ui": "workspace:*",
+    "@fluxlearn/validation": "workspace:*",
     "@fluxlearn/db": "workspace:*",
     "@imagekit/nodejs": "^7.15.0",
     "argon2": "^0.45.2",
