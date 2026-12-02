@@ -10,7 +10,8 @@
     "./base": "./src/base.ts",
     "./crypto": "./src/crypto.ts",
     "./models": "./src/models/index.ts",
-    "./connection": "./src/connection.ts"
+    "./connection": "./src/connection.ts",
+    "./postgres": "./src/postgres/index.ts"
   },
   "scripts": {
     "lint": "eslint .",
