@@ -17,7 +17,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "db:migrate": "tsx src/postgres/migrate.ts"
+    "db:migrate": "tsx --env-file-if-exists=../../.env --env-file-if-exists=../../test.env src/postgres/migrate.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

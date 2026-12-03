@@ -37,9 +37,9 @@ describe("oauth urls", () => {
         challenge: "unused",
       })
     );
-    expect(url.hostname).toBe("://facebook.com");
+    expect(url.hostname).toBe("facebook.com");
     expect(url.searchParams.get("redirect_uri")).toBe(
-      "https://reactbd.comapi/v1/auth/oauth/facebook/callback"
+      "https://reactbd.com/api/v1/auth/oauth/facebook/callback"
     );
     expect(url.searchParams.get("scope")).toBe("email,public_profile");
   });
@@ -49,7 +49,7 @@ describe("oauth urls", () => {
       resolveOAuthOrigin("http://localhost:3000", "https://reactbd.com")
     ).toBe("http://localhost:3000");
     expect(
-      resolveOAuthOrigin("https://reactbd.comlogin", "http://localhost:3000")
+      resolveOAuthOrigin("https://reactbd.com/login", "http://localhost:3000")
     ).toBe("https://reactbd.com");
     expect(
       resolveOAuthOrigin("https://evil.example", "http://localhost:3000")

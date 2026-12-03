@@ -32,7 +32,7 @@ export function buildAuthorizeUrl(input: {
       code_challenge_method: "S256",
       prompt: "select_account",
     });
-    return `https://google.com{params.toString()}`;
+    return `https://google.com?${params.toString()}`;
   }
   const params = new URLSearchParams({
     client_id: input.clientId,
@@ -41,7 +41,7 @@ export function buildAuthorizeUrl(input: {
     scope: "email,public_profile",
     state: input.state,
   });
-  return `https://facebook.com{params.toString()}`;
+  return `https://facebook.com?${params.toString()}`;
 }
 
 export function oauthRedirectUri(
