@@ -11,6 +11,7 @@ import { requestId } from "./middleware/request_id.js";
 import { errorHandler } from "./middleware/error_handler.js";
 import { notFound } from "./middleware/not_found.js";
 import { generalRateLimit } from "./middleware/rate_limit.js";
+import { authRouter } from "./modules/auth/oauth.router.js";
 
 import { healthRouter } from "./modules/health/health.route.js";
 

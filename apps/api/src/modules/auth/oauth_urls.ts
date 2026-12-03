@@ -2,6 +2,10 @@ import { createHash, randomBytes } from "node:crypto";
 
 export type OAuthProvider = "google" | "facebook";
 
+export function isOAuthProvider(value: unknown): value is OAuthProvider {
+  return value === "google" || value === "facebook";
+}
+
 export interface OAuthStart {
   state: string;
   verifier: string;

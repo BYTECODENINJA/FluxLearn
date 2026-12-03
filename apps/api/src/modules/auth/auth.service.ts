@@ -1042,7 +1042,7 @@ export async function verifyEmailCode(
   );
 }
 
-function splitFullName(
+export function splitFullName(
   fullName: string | null,
   email: string
 ): { firstName: string; lastName: string } {

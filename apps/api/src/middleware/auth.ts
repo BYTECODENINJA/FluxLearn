@@ -30,14 +30,24 @@ interface AuthOptions {
   // Off only for sign-out, so a member of a frozen school can still end the
   // session and clear their cookies.
   requireOpenSchool: boolean;
+  // When false, an absent or invalid session is not an error: the request
+  // continues with no `ctx`, letting the handler serve signed-out callers.
+  required: boolean;
 }
 
-function authenticate({ requireOpenSchool }: AuthOptions): RequestHandler {
+function authenticate({
+  requireOpenSchool,
+  required,
+}: AuthOptions): RequestHandler {
   return async (req, _res, next) => {
     try {
       const cookies = req.cookies as
         Record<string, string | undefined> | undefined;
       const token = cookies?.[COOKIE_ACCESS];
+      if (!token && !required) {
+        next();
+        return;
+      }
       if (!token) {
         if (IS_DEV) {
           // Dev diagnostic: tell browser-isn't-sending-cookies apart from
@@ -102,15 +112,32 @@ function authenticate({ requireOpenSchool }: AuthOptions): RequestHandler {
 
       next();
     } catch (err) {
-      next(err);
+      if (required) {
+        next(err);
+        return;
+      }
+      next();
     }
   };
 }
 
 export const requireAuth: RequestHandler = authenticate({
   requireOpenSchool: true,
+  required: true,
 });
 
 export const requireAuthAllowClosedSchool: RequestHandler = authenticate({
   requireOpenSchool: false,
+  required: true,
+});
+
+// Sign-out must work even when the school is frozen or the session is already
+// unusable, so the response can clear cookies.
+export const requireAuthForSignOut: RequestHandler =
+  requireAuthAllowClosedSchool;
+
+// Resolves the session when one is present, otherwise continues signed out.
+export const optionalAuth: RequestHandler = authenticate({
+  requireOpenSchool: true,
+  required: false,
 });
