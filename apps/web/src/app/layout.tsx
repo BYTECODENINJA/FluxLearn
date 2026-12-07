@@ -3,8 +3,11 @@ import type { ReactElement, ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "@/components/theme_provider";
+import { QueryProvider } from "@/providers/query_provider";
+import { AuthProvider } from "@/providers/auth_provider";
 import { JsonLd } from "@/components/seo/json_id";
 import { APP_NAME, APP_URL, TWITTER_HANDLE } from "@/lib/seo";
+import { env } from "@/lib/env";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
