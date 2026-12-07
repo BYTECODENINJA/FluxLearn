@@ -73,6 +73,7 @@ export function buildApp(env: ServerEnv): Application {
     })
   );
 
+  app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/health", healthRouter);
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.

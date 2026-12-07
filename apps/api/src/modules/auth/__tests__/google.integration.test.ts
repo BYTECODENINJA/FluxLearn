@@ -13,7 +13,7 @@ import { ensureBaseSeed } from "../../../test/factories.js";
 import { AppError } from "../../../utils/envelope.js";
 import { signInWithOAuthProfile } from "../auth.service.js";
 
-vi.mock("../../../services/firebase-admin.js", () => ({
+vi.mock("../../../services/firebase_admin.js", () => ({
   isGoogleSignInEnabled: () => true,
   verifyGoogleIdToken: vi.fn(),
 }));
