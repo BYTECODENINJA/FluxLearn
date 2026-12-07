@@ -23,6 +23,7 @@
     "@fluxlearn/config": "workspace:*",
     "@fluxlearn/types": "workspace:*",
     "@fluxlearn/ui": "workspace:*",
+    "@fluxlearn/validation": "workspace:*",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-table": "^9.3.1",
     "class-variance-authority": "^0.7.1",

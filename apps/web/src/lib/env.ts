@@ -8,6 +8,11 @@ function pick(value: string | undefined, fallback: string): string {
   return value && value.length > 0 ? value : fallback;
 }
 
+function adsenseClient(value: string | undefined): string {
+  const v = value?.trim() ?? "";
+  return /^ca-pub-\d+$/.test(v) ? v : "";
+}
+
 export const env = {
   APP_NAME: pick(process.env.NEXT_PUBLIC_APP_NAME, "fluxlearn"),
   APP_URL: pick(process.env.NEXT_PUBLIC_APP_URL, "https://reactbd.com"),
