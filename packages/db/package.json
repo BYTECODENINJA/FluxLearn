@@ -20,15 +20,17 @@
     "db:migrate": "tsx --env-file-if-exists=../../.env --env-file-if-exists=../../test.env src/postgres/migrate.ts"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.2",
     "@fluxlearn/types": "workspace:*",
+    "@neondatabase/serverless": "^1.2.2",
     "drizzle-orm": "^0.45.4",
-    "mongoose": "^9.13.1"
+    "mongoose": "^9.13.1",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@types/node": "^20.8.1",
     "@fluxlearn/eslint-config": "workspace:*",
     "@fluxlearn/tsconfig": "workspace:*",
+    "@types/node": "^20.8.1",
+    "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

@@ -13,8 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "grant-role": "tsx src/jobs/grant-role.ts",
-    "sync-role-keys": "tsx src/jobs/sync-role-keys.ts",
+    "grant-role": "tsx src/jobs/grant_role.ts",
+    "sync-role-keys": "tsx src/jobs/sync_role_keys.ts",
     "seed:demo": "tsx src/jobs/seed-demo.ts",
     "build:vercel": "node scripts/build-vercel.mjs"
   },
