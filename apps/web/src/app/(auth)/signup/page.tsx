@@ -11,7 +11,7 @@ import { RedirectIfAuthenticated } from "@/components/auth/redirect_if_authentic
 export const metadata: Metadata = {
   title: "Sign up",
   description:
-    "Create a Schola account, or apply to bring your school onboard.",
+    "Create a fluxlearn account, or apply to bring your school onboard.",
   robots: { index: false, follow: false },
 };
 
@@ -33,7 +33,7 @@ function SignupPageContent() {
           Create your account
         </h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          A personal login, or the application that opens a school on Schola.
+          A personal login, or the application that opens a school on fluxlearn.
         </p>
       </div>
 
@@ -52,8 +52,9 @@ function SignupPageContent() {
               <div className="border-border/60 bg-muted/40 rounded-md border px-3 py-2.5 text-xs">
                 <p className="text-foreground font-medium">For individuals</p>
                 <p className="text-muted-foreground mt-0.5">
-                  Create your personal Schola account. You can register a school
-                  later from your dashboard, or wait for an admin to invite you.
+                  Create your personal fluxlearn account. You can register a
+                  school later from your dashboard, or wait for an admin to
+                  invite you.
                 </p>
               </div>
               <RegisterForm />
@@ -69,8 +70,8 @@ function SignupPageContent() {
                   For institution owners
                 </p>
                 <p className="text-muted-foreground mt-0.5">
-                  Apply to bring your school onto Schola. A Schola admin reviews
-                  applications – you&apos;ll get an email once it&apos;s
+                  Apply to bring your school onto fluxlearn. A fluxlearn admin
+                  reviews applications – you&apos;ll get an email once it&apos;s
                   approved.
                 </p>
               </div>
