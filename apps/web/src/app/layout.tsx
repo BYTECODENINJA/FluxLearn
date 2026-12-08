@@ -7,7 +7,6 @@ import { QueryProvider } from "@/providers/query_provider";
 import { AuthProvider } from "@/providers/auth_provider";
 import { JsonLd } from "@/components/seo/json_id";
 import { APP_NAME, APP_URL, TWITTER_HANDLE } from "@/lib/seo";
-import { env } from "@/lib/env";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -126,8 +125,12 @@ export default function RootLayout({
     >
       <body className="bg-background text-foreground min-h-dvh antialiased">
         <ThemeProvider>
-          {children}
-          <Toaster position="top-right" richColors closeButton />
+          <QueryProvider>
+            <AuthProvider>
+              {children}
+              <Toaster position="top-right" richColors closeButton />
+            </AuthProvider>
+          </QueryProvider>
         </ThemeProvider>
         <JsonLd json={organizationLd} />
       </body>
