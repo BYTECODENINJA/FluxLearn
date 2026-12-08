@@ -1,9 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactElement } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import {
+  Children,
+  useEffect,
+  useRef,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { useHydrated } from "@/hooks/use_hydrated";
 import { LogoArt } from "@/components/brand/logo_mark";
+import { cn } from "@/lib/utils";
+
+const EASE = [0.2, 0.8, 0.2, 1] as const;
 
 /** Counts a leading integer up once. Leaves values like "K-12" as written. */
 export function StatValue({ value }: { value: string }): ReactElement {
@@ -35,6 +45,60 @@ export function StatValue({ value }: { value: string }): ReactElement {
   }, [inView, reduce, rest, target]);
 
   return <span ref={ref}>{hydrated && reduce ? value : shown}</span>;
+}
+
+/**
+ * Fades its children in on mount, one after another. Each direct child is
+ * wrapped in its own animated block, so this works with plain elements and
+ * client components alike. Spacing matches the auth forms.
+ */
+export function AuthStagger({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}): ReactElement {
+  const reduce = useReducedMotion();
+  return (
+    <div className={cn("space-y-6", className)}>
+      {Children.toArray(children).map((child, index) => (
+        <motion.div
+          key={index}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            reduce
+              ? { duration: 0 }
+              : { duration: 0.35, delay: index * 0.05, ease: EASE }
+          }
+        >
+          {child}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/** Fades a tab panel in each time it becomes active. */
+export function AuthTabFade({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}): ReactElement {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={reduce ? { duration: 0 } : { duration: 0.25, ease: EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 const HIGHLIGHTS = [
