@@ -16,7 +16,13 @@ import { authRouter } from "./modules/auth/oauth.router.js";
 import { healthRouter } from "./modules/health/health.route.js";
 import { schoolsRouter } from "./modules/schools/schools.router.js";
 import { schoolProfileRouter } from "./modules/schools/school_profile.routes.js";
-import { platformRouter } from "./modules/schools/platform.router.js";
+import { platformRouter } from "./modules/platform/platform.routes.js";
+import { adminTransferRouter } from "./modules/admin_transfer/admin_transfer.routes.js";
+import {
+  auditLogsRouter,
+  platformAuditLogsRouter,
+} from "./modules/audit_logs/audit_logs.routes.js";
+import { notificationsRouter } from "./modules/notifications/notifications.routes.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -80,6 +86,10 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/health", healthRouter);
   app.use("/api/v1/schools", schoolsRouter);
   app.use("/api/v1/schools/current", schoolProfileRouter);
+  app.use("/api/v1/audit-logs", auditLogsRouter);
+  app.use("/api/v1/notifications", notificationsRouter);
+  app.use("/api/v1/admin-transfer", adminTransferRouter);
+  app.use("/api/v1/platform/audit-logs", platformAuditLogsRouter);
   app.use("/api/v1/platform", platformRouter);
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.
