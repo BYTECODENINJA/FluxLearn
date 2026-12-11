@@ -14,6 +14,9 @@ import { generalRateLimit } from "./middleware/rate_limit.js";
 import { authRouter } from "./modules/auth/oauth.router.js";
 
 import { healthRouter } from "./modules/health/health.route.js";
+import { schoolsRouter } from "./modules/schools/schools.router.js";
+import { schoolProfileRouter } from "./modules/schools/school_profile.routes.js";
+import { platformRouter } from "./modules/schools/platform.router.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -75,6 +78,9 @@ export function buildApp(env: ServerEnv): Application {
 
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/health", healthRouter);
+  app.use("/api/v1/schools", schoolsRouter);
+  app.use("/api/v1/schools/current", schoolProfileRouter);
+  app.use("/api/v1/platform", platformRouter);
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.
   // Phase 4 - finance.

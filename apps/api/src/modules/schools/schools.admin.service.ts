@@ -6,7 +6,7 @@ import { AppError } from "../../utils/envelope.js";
 import { hashPassword } from "../../utils/argon.js";
 import { auditLogger } from "../../services/audit.service.js";
 import { trySendEmail } from "../../services/email/deliver.js";
-import { sendAccountInvite } from "../../services/account_invite.js";
+import { sendAccountInvite } from "../../services/rbac/account_invite.js";
 import { seedTenantRoles } from "../../services/rbac/seed.js";
 import { schoolApprovedTemplate } from "../../services/email/templates.js";
 

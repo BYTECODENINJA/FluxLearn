@@ -69,3 +69,7 @@ export const updateSchoolProfileSchema = z
   })
   .strict()
   .refine((v) => Object.keys(v).length > 0, { message: "Nothing to update." });
+
+export type UpdateSchoolProfileInput = z.infer<
+  typeof updateSchoolProfileSchema
+>;
