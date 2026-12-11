@@ -4,7 +4,7 @@ import { VerifyContent } from "./verify_content_form";
 
 export const metadata: Metadata = {
   title: "Verify your email",
-  description: "Confirm your Schola email address.",
+  description: "Confirm your fluxlearn email address.",
   robots: { index: false, follow: false },
 };
 
