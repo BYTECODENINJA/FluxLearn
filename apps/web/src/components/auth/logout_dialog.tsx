@@ -14,14 +14,24 @@ import { useAuth } from "@/providers/auth_provider";
  */
 export function LogoutDialog({
   label = "Log out",
+  open: controlledOpen,
+  onClose,
 }: {
   label?: string;
+  open?: boolean;
+  onClose?: () => void;
 }): ReactElement {
   const ref = useRef<HTMLDialogElement>(null);
   const router = useRouter();
   const { logout } = useAuth();
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (value: boolean) => {
+    if (controlledOpen === undefined) setInternalOpen(value);
+    if (!value) onClose?.();
+  };
   const [pending, setPending] = useState(false);
+  const controlled = controlledOpen !== undefined;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -32,14 +42,16 @@ export function LogoutDialog({
 
   return (
     <>
-      <Button
-        type="button"
-        variant="ghost"
-        className="h-11 rounded-full px-4"
-        onClick={() => setOpen(true)}
-      >
-        {label}
-      </Button>
+      {controlled ? null : (
+        <Button
+          type="button"
+          variant="ghost"
+          className="h-11 rounded-full px-4"
+          onClick={() => setOpen(true)}
+        >
+          {label}
+        </Button>
+      )}
       <dialog
         ref={ref}
         onClose={() => setOpen(false)}
