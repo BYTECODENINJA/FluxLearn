@@ -127,7 +127,17 @@ export async function login(
   if (!user.isActive) {
     throw await inactiveAccountError(user._id);
   }
-  if (!user.emailVerifiedAt) {
+  // Email verification disabled in development.
+  // if (!user.emailVerifiedAt) {
+  //   throw new AppError(
+  //     "EMAIL_NOT_VERIFIED",
+  //     "Verify your email before logging in. Use the link or the 6-digit code we sent.",
+  //     403
+  //   );
+  // }
+  const emailVerificationDisabled =
+    process.env.NODE_ENV !== "production" && process.env.NODE_ENV !== "test";
+  if (!emailVerificationDisabled && !user.emailVerifiedAt) {
     throw new AppError(
       "EMAIL_NOT_VERIFIED",
       "Verify your email before logging in. Use the link or the 6-digit code we sent.",
@@ -501,6 +511,10 @@ export async function register(
     throw new AppError("INTERNAL_ERROR", "user role missing after seed.", 500);
 
   const passwordHash = await hashPassword(input.password);
+  // Email verification disabled in development.
+  const emailVerificationDisabled =
+    process.env.NODE_ENV !== "production" && process.env.NODE_ENV !== "test";
+  const devEmailVerifiedAt = emailVerificationDisabled ? new Date() : null;
   const created = await User.create({
     email: input.email.toLowerCase(),
     passwordHash,
@@ -508,7 +522,8 @@ export async function register(
     lastName: input.lastName,
     isActive: true,
     isPlatformUser: false,
-    emailVerifiedAt: null,
+    // emailVerifiedAt: null,
+    emailVerifiedAt: devEmailVerifiedAt,
   });
 
   await UserRole.create({
@@ -519,7 +534,8 @@ export async function register(
   await syncIdentity({
     mongoUserId: created._id.toString(),
     email: created.email,
-    emailVerifiedAt: null,
+    // emailVerifiedAt: null,
+    emailVerifiedAt: devEmailVerifiedAt,
     passwordHash,
     firstName: created.firstName,
     lastName: created.lastName,
