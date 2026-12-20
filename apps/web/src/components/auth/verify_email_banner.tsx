@@ -16,6 +16,8 @@ export function VerifyEmailBanner() {
   const [dismissed, setDismissed] = useState(false);
   const [sending, setSending] = useState(false);
 
+  // Email verification disabled in development.
+  if (process.env.NODE_ENV !== "production") return null;
   if (!user || user.emailVerifiedAt || dismissed) return null;
 
   async function resend() {

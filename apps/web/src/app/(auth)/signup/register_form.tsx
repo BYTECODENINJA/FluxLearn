@@ -68,17 +68,31 @@ export function RegisterForm() {
       <div className="border-border bg-card space-y-4 rounded-lg border p-5">
         <h2 className="text-lg font-semibold">Welcome to fluxlearn.</h2>
         <p className="text-muted-foreground text-sm">{submitted.message}</p>
-        <p className="text-sm">
-          We sent a verification link and a 6-digit code to{" "}
-          <span className="text-foreground font-mono">{submitted.email}</span>.
-          Password login stays closed until you use one of them.{" "}
-          <Link
-            href="/verify"
-            className="text-foreground font-semibold underline underline-offset-4"
-          >
-            Enter the code
-          </Link>
-        </p>
+        {process.env.NODE_ENV === "production" ? (
+          <p className="text-sm">
+            We sent a verification link and a 6-digit code to{" "}
+            <span className="text-foreground font-mono">{submitted.email}</span>
+            . Password login stays closed until you use one of them.{" "}
+            <Link
+              href="/verify"
+              className="text-foreground font-semibold underline underline-offset-4"
+            >
+              Enter the code
+            </Link>
+          </p>
+        ) : (
+          <p className="text-sm">
+            Account created for{" "}
+            <span className="text-foreground font-mono">{submitted.email}</span>
+            .{" "}
+            <Link
+              href="/login"
+              className="text-foreground font-semibold underline underline-offset-4"
+            >
+              Log in
+            </Link>
+          </p>
+        )}
       </div>
     );
   }
