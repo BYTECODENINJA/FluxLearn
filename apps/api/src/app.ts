@@ -12,6 +12,10 @@ import { errorHandler } from "./middleware/error_handler.js";
 import { notFound } from "./middleware/not_found.js";
 import { generalRateLimit } from "./middleware/rate_limit.js";
 import { authRouter } from "./modules/auth/oauth.router.js";
+import { academicYearsRouter } from "./modules/academics/academic_years.routes.js";
+import { subjectsRouter } from "./modules/academics/subjects.routes.js";
+import { classesRouter } from "./modules/academics/classes.routes.js";
+import { sectionsRouter } from "./modules/academics/sections.routes.js";
 
 import { healthRouter } from "./modules/health/health.route.js";
 import { schoolsRouter } from "./modules/schools/schools.router.js";

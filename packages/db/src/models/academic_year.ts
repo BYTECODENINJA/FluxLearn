@@ -1,4 +1,4 @@
-import { applySoftDelete, baseSchemaFields } from "../base";
+import { applySoftDelete, baseSchemaFields } from "../base.js";
 import { model, type Model, Schema, type Types } from "mongoose";
 
 export interface AcademicYearDoc {

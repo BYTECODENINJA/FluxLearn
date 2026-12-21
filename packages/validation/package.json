@@ -10,7 +10,8 @@
     "./common": "./src/common.ts",
     "./auth": "./src/auth.ts",
     "./schools": "./src/schools.ts",
-    "./admin": "./src/admin.ts"
+    "./admin": "./src/admin.ts",
+    "./academics": "./src/academics.ts"
   },
   "scripts": {
     "lint": "eslint",
