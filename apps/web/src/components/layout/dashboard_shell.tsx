@@ -384,7 +384,7 @@ const PLATFORM_GROUPS: DashGroup[] = [
   },
 ];
 
-const WELCOME_GROUPS: DashGroup[] = [
+export const WELCOME_GROUPS: DashGroup[] = [
   {
     label: "Welcome",
     items: [

@@ -139,7 +139,7 @@ function Card() {
     <section className="bg-card w-full max-w-md space-y-6 rounded-2xl border p-6 shadow-sm sm:p-8">
       <div className="flex items-center gap-2">
         <LogoMark className="size-8" />
-        <span className="font-semibold">Schola</span>
+        <span className="font-semibold">fluxlearn</span>
       </div>
       <h1 className="text-xl font-semibold tracking-tight">
         Accept the admin role
