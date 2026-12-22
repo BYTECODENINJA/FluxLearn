@@ -11,7 +11,8 @@
     "./auth": "./src/auth.ts",
     "./schools": "./src/schools.ts",
     "./admin": "./src/admin.ts",
-    "./academics": "./src/academics.ts"
+    "./academics": "./src/academics.ts",
+    "./people": "./src/people.ts"
   },
   "scripts": {
     "lint": "eslint",

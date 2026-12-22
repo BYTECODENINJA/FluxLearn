@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Permission } from "@fluxlearn/types/Permission";
-import { ROLE_PERMISSIONS } from "../rbac/permissions.js";
-import { decideStudentAccess } from "./student_access.js";
+import { ROLE_PERMISSIONS } from "../../rbac/permissions.js";
+import { decideStudentAccess } from "../student_access.js";
 
 const as = (role: keyof typeof ROLE_PERMISSIONS) => {
   const set = new Set<Permission>(ROLE_PERMISSIONS[role]);

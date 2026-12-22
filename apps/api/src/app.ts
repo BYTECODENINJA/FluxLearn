@@ -22,6 +22,8 @@ import { schoolsRouter } from "./modules/schools/schools.router.js";
 import { schoolProfileRouter } from "./modules/schools/school_profile.routes.js";
 import { platformRouter } from "./modules/platform/platform.routes.js";
 import { adminTransferRouter } from "./modules/admin_transfer/admin_transfer.routes.js";
+import { teachersRouter } from "./modules/people/teachers.routes.js";
+import { studentsRouter } from "./modules/people/students.routes.js";
 import {
   auditLogsRouter,
   platformAuditLogsRouter,
