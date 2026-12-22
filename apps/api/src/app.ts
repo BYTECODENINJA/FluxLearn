@@ -24,6 +24,9 @@ import { platformRouter } from "./modules/platform/platform.routes.js";
 import { adminTransferRouter } from "./modules/admin_transfer/admin_transfer.routes.js";
 import { teachersRouter } from "./modules/people/teachers.routes.js";
 import { studentsRouter } from "./modules/people/students.routes.js";
+import { parentsRouter } from "./modules/people/parents.routes.js";
+import { staffRouter } from "./modules/people/staff.routes.js";
+import { enrollmentsRouter } from "./modules/people/enrollment.routes.js";
 import {
   auditLogsRouter,
   platformAuditLogsRouter,
@@ -101,6 +104,11 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/subjects", subjectsRouter);
   app.use("/api/v1/classes", classesRouter);
   app.use("/api/v1/sections", sectionsRouter);
+  app.use("/api/v1/teachers", teachersRouter);
+  app.use("/api/v1/students", studentsRouter);
+  app.use("/api/v1/parents", parentsRouter);
+  app.use("/api/v1/staff", staffRouter);
+  app.use("/api/v1/enrollments", enrollmentsRouter);
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.
   // Phase 4 - finance.
