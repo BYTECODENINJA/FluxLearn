@@ -33,7 +33,7 @@ export function usePagedList<T>(
   const query = useQuery({
     queryKey: [key, page, extra, sample.on ? "demo" : "live"],
     queryFn: () =>
-      api.getPage<T>(path, { page, pageSize: PAGE_SIZE, ...extra }),
+      api.getPage<T[]>(path, { page, pageSize: PAGE_SIZE, ...extra }),
     placeholderData: keepPreviousData,
     enabled: !staticSample,
   });
@@ -60,7 +60,7 @@ export function usePagedList<T>(
       setPage,
     };
   }
-  const result: Page<T> | undefined = query.data;
+  const result: Page<T[]> | undefined = query.data;
   return {
     rows: result?.items,
     isLoading: query.isLoading || sample.busy,

@@ -95,6 +95,10 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/admin-transfer", adminTransferRouter);
   app.use("/api/v1/platform/audit-logs", platformAuditLogsRouter);
   app.use("/api/v1/platform", platformRouter);
+  app.use("/api/v1/academic-years", academicYearsRouter);
+  app.use("/api/v1/subjects", subjectsRouter);
+  app.use("/api/v1/classes", classesRouter);
+  app.use("/api/v1/sections", sectionsRouter);
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.
   // Phase 4 - finance.
