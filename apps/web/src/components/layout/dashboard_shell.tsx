@@ -42,7 +42,7 @@ import {
   Briefcase,
   type LucideIcon,
 } from "lucide-react";
-import type { Permision } from "@fluxlearn/types/permisions";
+import type { Permision } from "@fluxlearn/types/Permission";
 import { LogoMark } from "@/components/brand/logo_mark";
 import { NotificationBell } from "@/components/layout/notification_bell";
 import { ThemeToggle } from "@/components/theme_togle";

@@ -7,7 +7,7 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./permisions": "./src/permisions.ts",
+    "./Permission": "./src/Permission.ts",
     "./roles": "./src/roles.ts",
     "./envelope": "./src/envelope.ts"
   },

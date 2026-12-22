@@ -1,3 +1,3 @@
 export * from "./roles";
-export * from "./permisions";
+export * from "./Permission";
 export * from "./envelope";

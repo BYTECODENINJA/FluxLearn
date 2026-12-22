@@ -3,7 +3,7 @@
 
 import type { Types } from "mongoose";
 import { UserRole, Role, RolePermission, Permission } from "@fluxlearn/db";
-import type { Permision as PermKey } from "@fluxlearn/types/permisions";
+import type { Permision as PermKey } from "@fluxlearn/types/Permission";
 import type { Role as RoleKey } from "@fluxlearn/types/roles";
 
 export interface ResolvedRoles {

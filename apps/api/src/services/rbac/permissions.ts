@@ -3,7 +3,7 @@
 import {
   permissions as PERMISSIONS,
   type Permision,
-} from "@fluxlearn/types/permisions";
+} from "@fluxlearn/types/Permission";
 import type { Role } from "@fluxlearn/types/roles";
 
 type RolePermissionMap = Readonly<Record<Role, readonly Permision[]>>;

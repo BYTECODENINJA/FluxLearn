@@ -118,6 +118,7 @@ export const permissions = [
 ] as const;
 
 export type Permision = (typeof permissions)[number];
+export type Permission = Permision;
 export function isPernission(value: string): value is Permision {
   return (permissions as readonly string[]).includes(value);
 }

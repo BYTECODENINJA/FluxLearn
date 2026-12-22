@@ -13,7 +13,7 @@ import {
 import {
   permissions,
   type Permision as PermKey,
-} from "@fluxlearn/types/permisions";
+} from "@fluxlearn/types/Permission";
 import { TENANT_ROLES, type Role as RoleKey } from "@fluxlearn/types/roles";
 import { ROLE_PERMISSIONS } from "./permissions.js";
 import { logger } from "../../utils/logger.js";

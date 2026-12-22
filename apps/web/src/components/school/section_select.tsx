@@ -5,7 +5,7 @@
 // sections (/me/sections), so the gradebook and remarks never offer a section
 // the API would refuse.
 
-import type { Permision } from "@fluxlearn/types/permisions";
+import type { Permision } from "@fluxlearn/types/Permission";
 import { useMySections } from "@/lib/me_data";
 import { useSections } from "@/lib/school_data";
 import { useCan } from "@/components/permissions/can";

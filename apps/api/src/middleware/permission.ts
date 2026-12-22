@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import type { Permision } from "@fluxlearn/types/permisions";
+import type { Permision } from "@fluxlearn/types/Permission";
 import { AppError } from "../utils/envelope.js";
 
 export function requirePermission(...needed: Permision[]): RequestHandler {

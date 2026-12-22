@@ -3,7 +3,7 @@
 
 import type { Types } from "mongoose";
 import type { Role } from "@fluxlearn/types/roles";
-import type { Permision } from "@fluxlearn/types/permisions";
+import type { Permision } from "@fluxlearn/types/Permission";
 
 export interface TenantContext {
   userId: Types.ObjectId;

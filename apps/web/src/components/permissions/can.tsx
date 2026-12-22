@@ -1,6 +1,6 @@
 "use client";
 
-import type { Permision } from "@fluxlearn/types/permisions";
+import type { Permision } from "@fluxlearn/types/Permission";
 import { useAuth } from "@/providers/auth_provider";
 import { userCan, userCanAny } from "@/lib/permissions";
 

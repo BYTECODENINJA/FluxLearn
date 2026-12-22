@@ -1,4 +1,4 @@
-import type { Permision } from "@fluxlearn/types/permisions";
+import type { Permision } from "@fluxlearn/types/Permission";
 import type { Role } from "@fluxlearn/types/roles";
 
 export interface AuthUser {
