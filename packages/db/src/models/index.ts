@@ -19,3 +19,4 @@ export * from "./student.js";
 export * from "./parent.js";
 export * from "./staff.js";
 export * from "./enrollment.js";
+export * from "./attendance.js";

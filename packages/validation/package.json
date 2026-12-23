@@ -12,7 +12,8 @@
     "./schools": "./src/schools.ts",
     "./admin": "./src/admin.ts",
     "./academics": "./src/academics.ts",
-    "./people": "./src/people.ts"
+    "./people": "./src/people.ts",
+    "./attendance": "./src/attendance.ts"
   },
   "scripts": {
     "lint": "eslint",
