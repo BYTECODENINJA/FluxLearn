@@ -3,11 +3,18 @@
 // guards the same data elsewhere; all reads go through withTenant.
 
 import type { Types } from "mongoose";
-import { Class, Section, Student, Subject } from "@fluxlearn/db";
 import { withTenant } from "../../repositories/with_tenant.js";
 import type { TenantContext } from "../../types/context.js";
 import { startOfDayUtc } from "../../utils/dates.js";
 import { currentEnrollments, enrichSections } from "../academics/_enrich.js";
+import {
+  Class,
+  SalaryRecord,
+  Section,
+  StaffAttendance,
+  Student,
+  Subject,
+} from "@fluxlearn/db";
 
 type Who = { teacherId: Types.ObjectId } | { staffId: Types.ObjectId };
 
@@ -33,10 +40,17 @@ export async function employeeRecords(ctx: TenantContext, who: Who) {
   const today = startOfDayUtc(new Date());
   const since = new Date(today.getTime() - 89 * 86_400_000);
   const [attendance, payslips] = await Promise.all([
-    // STAGED - staff attendance arrives with the attendance module.
-    null as AttendanceRecord[] | null,
-    // STAGED - payslips arrive with payroll.
-    null as PayslipRecord[] | null,
+    has("staff_attendance:read:all")
+      ? withTenant(StaffAttendance, ctx)
+          .find({ ...who, date: { $gte: since, $lte: today } })
+          .sort({ date: -1 })
+      : null,
+    has("salary:read:all")
+      ? withTenant(SalaryRecord, ctx)
+          .find({ ...who, status: { $ne: "cancelled" } })
+          .sort({ year: -1, month: -1 })
+          .limit(12)
+      : null,
   ]);
   let summary = null;
   if (attendance) {
