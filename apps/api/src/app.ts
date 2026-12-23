@@ -31,6 +31,9 @@ import {
   auditLogsRouter,
   platformAuditLogsRouter,
 } from "./modules/audit_logs/audit_logs.routes.js";
+import { examsRouter } from "./modules/gradebook/exams.routes.js";
+import { gradesRouter } from "./modules/gradebook/grades.routes.js";
+import { remarksRouter } from "./modules/gradebook/remarks.routes.js";
 import { notificationsRouter } from "./modules/notifications/notifications.routes.js";
 import { attendanceRouter } from "./modules/attendance/attendance.routes.js";
 import { staffAttendanceRouter } from "./modules/attendance/staff_attendance.routes.js";
@@ -113,6 +116,9 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/enrollments", enrollmentsRouter);
   app.use("/api/v1/attendance", attendanceRouter);
   app.use("/api/v1/attendance/staff", staffAttendanceRouter);
+  app.use("/api/v1/exams", examsRouter);
+  app.use("/api/v1/grades", gradesRouter);
+  app.use("/api/v1/remarks", remarksRouter);
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.
   // Phase 4 - finance.

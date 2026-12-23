@@ -13,7 +13,8 @@
     "./admin": "./src/admin.ts",
     "./academics": "./src/academics.ts",
     "./people": "./src/people.ts",
-    "./attendance": "./src/attendance.ts"
+    "./attendance": "./src/attendance.ts",
+    "./gradebook": "./src/gradebook.ts"
   },
   "scripts": {
     "lint": "eslint",

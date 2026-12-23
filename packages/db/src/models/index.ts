@@ -20,3 +20,6 @@ export * from "./parent.js";
 export * from "./staff.js";
 export * from "./enrollment.js";
 export * from "./attendance.js";
+export * from "./exam.js";
+export * from "./grade.js";
+export * from "./remark.js";

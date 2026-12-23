@@ -5,3 +5,4 @@ export * from "./admin";
 export * from "./academics";
 export * from "./people";
 export * from "./attendance";
+export * from "./gradebook";
