@@ -47,6 +47,7 @@ import { feePaymentChannelsRouter } from "./modules/fees/fee_payment_channels.ro
 import { salaryStructuresRouter } from "./modules/payroll/salary_structures.routes.js";
 import { salaryRecordsRouter } from "./modules/payroll/salary_records.routes.js";
 import { dashboardRouter } from "./modules/dashboard/dashboard.routes.js";
+import { reportsRouter } from "./modules/reports/reports.routes.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -139,7 +140,7 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/salary-structures", salaryStructuresRouter);
   app.use("/api/v1/salary-records", salaryRecordsRouter);
   app.use("/api/v1/dashboard", dashboardRouter);
-
+  app.use("/api/v1/reports", reportsRouter);
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.
   // Phase 4 - finance.
