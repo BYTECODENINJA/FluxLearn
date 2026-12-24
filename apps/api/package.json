@@ -5,8 +5,7 @@
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "sh -c 'stripe listen --skip-update --forward-to http://127.0.0.1:8000/api/v1/stripe/webhook --events checkout.session.completed,checkout.session.async_payment_failed & pid=$!; trap \"kill $pid 2>/dev/null\" EXIT INT TERM; tsx watch src/index.ts'",
-    "stripe:listen": "stripe listen --skip-update --forward-to http://127.0.0.1:8000/api/v1/stripe/webhook --events checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed",
+    "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "lint": "eslint .",
@@ -44,14 +43,12 @@
     "pino-pretty": "^13.2.0",
     "react": "^19.3.1",
     "resend": "^6.39.0",
-    "stripe": "^23.2.0",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@fluxlearn/eslint-config": "workspace:*",
     "@fluxlearn/tsconfig": "workspace:*",
-    "@stripe/cli": "^1.55.15",
     "@types/compression": "^1.8.1",
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",

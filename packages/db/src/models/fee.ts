@@ -1,5 +1,10 @@
 import { Schema, model, type Model, type Types } from "mongoose";
 import { baseSchemaFields, applySoftDelete } from "../base.js";
+import type { EncryptedField } from "../crypto.js";
+import {
+  encryptedPathOptions,
+  applyEncryptedUpdates,
+} from "./encrypted_field.js";
 
 export type FeeFrequency = "one_time" | "monthly" | "quarterly" | "yearly";
 
@@ -119,6 +124,10 @@ export interface FeeInvoiceDoc {
   // For recurring frequencies: which period this invoice covers, e.g. "2026-06".
   periodKey: string;
   invoiceNumber: string;
+  // Short, human-typeable reference (<= 12 chars) printed on the invoice and
+  // used as the PayBill account number / bank transfer reference / STK
+  // AccountReference so incoming money can be matched automatically.
+  paymentRef: string;
   lines: InvoiceLine[];
   totalAmount: number;
   amountPaid: number;
@@ -161,6 +170,7 @@ const FeeInvoiceSchema = new Schema<FeeInvoiceDoc>(
     },
     periodKey: { type: String, required: true, index: true },
     invoiceNumber: { type: String, required: true },
+    paymentRef: { type: String, required: true, maxlength: 12, index: true },
     lines: { type: [InvoiceLineSchema], default: [] },
     totalAmount: { type: Number, required: true, min: 0 },
     amountPaid: { type: Number, default: 0, min: 0 },
@@ -192,6 +202,12 @@ FeeInvoiceSchema.index(
   }
 );
 FeeInvoiceSchema.index({ schoolId: 1, invoiceNumber: 1 }, { unique: true });
+// Payment references must be unique within a school so a PayBill / bank
+// reference always identifies exactly one invoice.
+FeeInvoiceSchema.index(
+  { schoolId: 1, paymentRef: 1 },
+  { unique: true, partialFilterExpression: { deletedAt: null } }
+);
 applySoftDelete(FeeInvoiceSchema);
 
 export const FeeInvoice: Model<FeeInvoiceDoc> = model<FeeInvoiceDoc>(
@@ -199,9 +215,112 @@ export const FeeInvoice: Model<FeeInvoiceDoc> = model<FeeInvoiceDoc>(
   FeeInvoiceSchema
 );
 
+// --- School-owned payment channels ----------------------------------------
+// Each school configures its own M-Pesa PayBill/Till, bank account and (when
+// approved) Daraja / bank API credentials. Fluxlearn never holds school funds.
+export type PaymentChannelKind =
+  "mpesa_paybill" | "mpesa_till" | "bank_account";
+
+export interface ChannelCredentials {
+  consumerKey?: string;
+  consumerSecret?: string;
+  passkey?: string;
+  apiKey?: string;
+  webhookSecret?: string;
+}
+
+export interface FeePaymentChannelDoc {
+  _id: Types.ObjectId;
+  schoolId: Types.ObjectId;
+  kind: PaymentChannelKind;
+  label: string;
+  isActive: boolean;
+  currency: string;
+  paybillNumber: string | null;
+  tillNumber: string | null;
+  bankName: string | null;
+  accountNumber: string | null;
+  branch: string | null;
+  swiftCode: string | null;
+  instructions: string;
+  stkPushEnabled: boolean;
+  mpesaShortcode: string | null;
+  // Envelope-encrypted JSON of ChannelCredentials; never returned by the API.
+  credentials: EncryptedField | null;
+  // Encrypted plaintext of the random callback token so it can be included in
+  // Daraja callback URLs; returned to admins only on creation / rotation.
+  callbackToken: EncryptedField | null;
+  // SHA-256 of the random token in the callback URL. Daraja callbacks carry
+  // no signature, so the secret path token is the authentication mechanism.
+  callbackTokenHash: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  createdBy: Types.ObjectId | null;
+  updatedBy: Types.ObjectId | null;
+  deletedAt: Date | null;
+}
+
+const FeePaymentChannelSchema = new Schema<FeePaymentChannelDoc>(
+  {
+    schoolId: {
+      type: Schema.Types.ObjectId,
+      ref: "School",
+      required: true,
+      index: true,
+    },
+    kind: {
+      type: String,
+      enum: ["mpesa_paybill", "mpesa_till", "bank_account"],
+      required: true,
+    },
+    label: { type: String, required: true, trim: true },
+    isActive: { type: Boolean, default: true },
+    currency: { type: String, default: "KES", uppercase: true },
+    paybillNumber: { type: String, default: null },
+    tillNumber: { type: String, default: null },
+    bankName: { type: String, default: null },
+    accountNumber: { type: String, default: null },
+    branch: { type: String, default: null },
+    swiftCode: { type: String, default: null },
+    instructions: { type: String, default: "" },
+    stkPushEnabled: { type: Boolean, default: false },
+    mpesaShortcode: { type: String, default: null },
+    credentials: encryptedPathOptions(),
+    callbackToken: encryptedPathOptions(),
+    callbackTokenHash: { type: String, default: null },
+    ...baseSchemaFields(),
+  },
+  { timestamps: true, versionKey: false }
+);
+
+FeePaymentChannelSchema.index(
+  { schoolId: 1, kind: 1, label: 1 },
+  { unique: true, partialFilterExpression: { deletedAt: null } }
+);
+applyEncryptedUpdates(FeePaymentChannelSchema);
+applySoftDelete(FeePaymentChannelSchema);
+
+export const FeePaymentChannel: Model<FeePaymentChannelDoc> =
+  model<FeePaymentChannelDoc>("FeePaymentChannel", FeePaymentChannelSchema);
+
 // --- Fee payment ----------------------------------------------------------
 export type PaymentMethod =
-  "cash" | "bank_transfer" | "online" | "cheque" | "other";
+  | "mpesa_paybill"
+  | "mpesa_stk"
+  | "cash"
+  | "bank_transfer"
+  | "online"
+  | "cheque"
+  | "other";
+
+export type PaymentStatus = "confirmed" | "pending_clearing" | "reversed";
+export type PaymentSource =
+  | "manual"
+  | "mpesa_c2b"
+  | "mpesa_stk"
+  | "bank_ipn"
+  | "statement_import"
+  | "unmatched_allocation";
 
 export interface FeePaymentDoc {
   _id: Types.ObjectId;
@@ -211,6 +330,14 @@ export interface FeePaymentDoc {
   amount: number;
   method: PaymentMethod;
   reference: string;
+  // Provider transaction ID (M-Pesa TransID / MpesaReceiptNumber, bank IPN ID,
+  // cheque number). Used with `source` for idempotent ingestion.
+  externalReference: string | null;
+  source: PaymentSource;
+  status: PaymentStatus;
+  channelId: Types.ObjectId | null;
+  payerPhone: EncryptedField | null;
+  clearedAt: Date | null;
   receivedAt: Date;
   receiptNumber: string;
   receivedById: Types.ObjectId | null;
@@ -246,10 +373,28 @@ const FeePaymentSchema = new Schema<FeePaymentDoc>(
     amount: { type: Number, required: true, min: 0 },
     method: {
       type: String,
-      enum: ["cash", "bank_transfer", "online", "cheque", "other"],
+      enum: [
+        "mpesa_paybill",
+        "mpesa_stk",
+        "cash",
+        "bank_transfer",
+        "online",
+        "cheque",
+        "other",
+      ],
       required: true,
     },
     reference: { type: String, default: "" },
+    externalReference: { type: String, default: null },
+    source: { type: String, default: "manual" },
+    status: { type: String, default: "confirmed" },
+    channelId: {
+      type: Schema.Types.ObjectId,
+      ref: "FeePaymentChannel",
+      default: null,
+    },
+    payerPhone: encryptedPathOptions(),
+    clearedAt: { type: Date, default: null },
     receivedAt: { type: Date, required: true, default: () => new Date() },
     receiptNumber: { type: String, required: true },
     receivedById: { type: Schema.Types.ObjectId, ref: "User", default: null },
@@ -262,9 +407,173 @@ const FeePaymentSchema = new Schema<FeePaymentDoc>(
 
 FeePaymentSchema.index({ schoolId: 1, receiptNumber: 1 }, { unique: true });
 FeePaymentSchema.index({ schoolId: 1, receivedAt: -1 });
+FeePaymentSchema.index({ schoolId: 1, invoiceId: 1, status: 1 });
+// Idempotency for webhooks / statement imports: the same provider transaction
+// may be delivered more than once and must never credit an invoice twice.
+FeePaymentSchema.index(
+  { schoolId: 1, source: 1, externalReference: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      externalReference: { $type: "string" },
+      source: { $type: "string" },
+    },
+  }
+);
+applyEncryptedUpdates(FeePaymentSchema);
 applySoftDelete(FeePaymentSchema);
 
 export const FeePayment: Model<FeePaymentDoc> = model<FeePaymentDoc>(
   "FeePayment",
   FeePaymentSchema
 );
+
+// --- Unmatched payments (reconciliation exceptions queue) ------------------
+// ~1-3% of PayBill payments have a mistyped or missing account number, and
+// Till / bank transfers often carry no reference at all. Never reject the
+// money; park it here for a bursar to allocate with a full audit trail.
+export interface UnmatchedPaymentDoc {
+  _id: Types.ObjectId;
+  schoolId: Types.ObjectId;
+  channelId: Types.ObjectId | null;
+  source: PaymentSource;
+  externalReference: string | null;
+  accountReference: string;
+  amount: number;
+  payerName: string;
+  payerPhone: EncryptedField | null;
+  reason: string;
+  status: "pending" | "allocated" | "ignored";
+  allocatedPaymentId: Types.ObjectId | null;
+  resolvedById: Types.ObjectId | null;
+  resolvedAt: Date | null;
+  resolutionNotes: string;
+  receivedAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
+  createdBy: Types.ObjectId | null;
+  updatedBy: Types.ObjectId | null;
+  deletedAt: Date | null;
+}
+
+const UnmatchedPaymentSchema = new Schema<UnmatchedPaymentDoc>(
+  {
+    schoolId: {
+      type: Schema.Types.ObjectId,
+      ref: "School",
+      required: true,
+      index: true,
+    },
+    channelId: {
+      type: Schema.Types.ObjectId,
+      ref: "FeePaymentChannel",
+      default: null,
+    },
+    source: { type: String, required: true },
+    externalReference: { type: String, default: null },
+    accountReference: { type: String, default: "" },
+    amount: { type: Number, required: true, min: 0 },
+    payerName: { type: String, default: "" },
+    payerPhone: encryptedPathOptions(),
+    reason: { type: String, default: "" },
+    status: {
+      type: String,
+      enum: ["pending", "allocated", "ignored"],
+      default: "pending",
+      index: true,
+    },
+    allocatedPaymentId: { type: Schema.Types.ObjectId, default: null },
+    resolvedById: { type: Schema.Types.ObjectId, ref: "User", default: null },
+    resolvedAt: { type: Date, default: null },
+    resolutionNotes: { type: String, default: "" },
+    receivedAt: { type: Date, required: true, default: () => new Date() },
+    ...baseSchemaFields(),
+  },
+  { timestamps: true, versionKey: false }
+);
+
+UnmatchedPaymentSchema.index(
+  { schoolId: 1, source: 1, externalReference: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      externalReference: { $type: "string" },
+      source: { $type: "string" },
+    },
+  }
+);
+applyEncryptedUpdates(UnmatchedPaymentSchema);
+applySoftDelete(UnmatchedPaymentSchema);
+
+export const UnmatchedPayment: Model<UnmatchedPaymentDoc> =
+  model<UnmatchedPaymentDoc>("UnmatchedPayment", UnmatchedPaymentSchema);
+
+// --- M-Pesa STK Push checkout requests -------------------------------------
+// STK callbacks do not echo the account reference, so the initiating request
+// is recorded here and the callback is only applied to a checkout we issued.
+export interface MpesaCheckoutRequestDoc {
+  _id: Types.ObjectId;
+  schoolId: Types.ObjectId;
+  channelId: Types.ObjectId;
+  invoiceId: Types.ObjectId;
+  checkoutRequestId: string;
+  merchantRequestId: string;
+  amount: number;
+  phone: EncryptedField | null;
+  status: "pending" | "completed" | "failed";
+  resultCode: string | null;
+  resultDesc: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  createdBy: Types.ObjectId | null;
+  updatedBy: Types.ObjectId | null;
+  deletedAt: Date | null;
+}
+
+const MpesaCheckoutRequestSchema = new Schema<MpesaCheckoutRequestDoc>(
+  {
+    schoolId: {
+      type: Schema.Types.ObjectId,
+      ref: "School",
+      required: true,
+      index: true,
+    },
+    channelId: {
+      type: Schema.Types.ObjectId,
+      ref: "FeePaymentChannel",
+      required: true,
+    },
+    invoiceId: {
+      type: Schema.Types.ObjectId,
+      ref: "FeeInvoice",
+      required: true,
+    },
+    checkoutRequestId: { type: String, required: true },
+    merchantRequestId: { type: String, default: "" },
+    amount: { type: Number, required: true, min: 0 },
+    phone: encryptedPathOptions(),
+    status: {
+      type: String,
+      enum: ["pending", "completed", "failed"],
+      default: "pending",
+      index: true,
+    },
+    resultCode: { type: String, default: null },
+    resultDesc: { type: String, default: null },
+    ...baseSchemaFields(),
+  },
+  { timestamps: true, versionKey: false }
+);
+
+MpesaCheckoutRequestSchema.index(
+  { schoolId: 1, checkoutRequestId: 1 },
+  { unique: true, partialFilterExpression: { deletedAt: null } }
+);
+applyEncryptedUpdates(MpesaCheckoutRequestSchema);
+applySoftDelete(MpesaCheckoutRequestSchema);
+
+export const MpesaCheckoutRequest: Model<MpesaCheckoutRequestDoc> =
+  model<MpesaCheckoutRequestDoc>(
+    "MpesaCheckoutRequest",
+    MpesaCheckoutRequestSchema
+  );

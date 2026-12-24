@@ -70,9 +70,8 @@ const ServerEnvSchema = z.object({
   IMAGEKIT_PRIVATE_KEY: z.string().optional(),
   IMAGEKIT_URL_ENDPOINT: z.string().url().optional(),
 
-  // Stripe Checkout. Blank until a secret key is pasted into test.env.
-  STRIPE_SECRET_KEY: z.string().optional(),
-  STRIPE_WEBHOOK_SECRET: z.string().optional(),
+  // Public base URL used when registering M-Pesa / bank callback URLs.
+  PAYMENT_WEBHOOK_BASE_URL: z.string().url().optional(),
 
   // Firebase Admin SDK - all three must be set together to enable Google
   // sign-in on the server. The PEM's `\n` escapes are normalized to real

@@ -14,7 +14,9 @@
     "./academics": "./src/academics.ts",
     "./people": "./src/people.ts",
     "./attendance": "./src/attendance.ts",
-    "./gradebook": "./src/gradebook.ts"
+    "./gradebook": "./src/gradebook.ts",
+    "./finance": "./src/finance.ts",
+    "./payroll": "./src/payroll.ts"
   },
   "scripts": {
     "lint": "eslint",

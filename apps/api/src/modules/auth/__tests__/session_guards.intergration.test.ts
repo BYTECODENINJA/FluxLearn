@@ -3,6 +3,7 @@
 
 import { describe, it, expect, vi } from "vitest";
 import request from "supertest";
+import { Types } from "mongoose";
 import { Role, School, SingleUseToken, User, UserRole } from "@fluxlearn/db";
 import { bootIntegrationSuite, startTestEnv } from "../../../test/setup.js";
 import {
@@ -346,11 +347,14 @@ describe("CSRF exemptions", () => {
     );
     expect(isCsrfExempt({ baseUrl: "", path: "/login" })).toBe(false);
   });
-  it("never applies to the Stripe webhook (it has no session to protect)", async () => {
+  it("never applies to payment webhooks (they have no session to protect)", async () => {
     const res = await request(await app())
-      .post("/api/v1/stripe/webhook")
+      .post(
+        `/api/v1/payment-webhooks/mpesa/${new Types.ObjectId().toString()}/bad-token`
+      )
       .set("content-type", "application/json")
       .send("{}");
+    expect(res.status).toBe(404);
     expect(res.body?.error?.message ?? "").not.toMatch(/CSRF/u);
   });
 });

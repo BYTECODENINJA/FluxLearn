@@ -25,3 +25,15 @@ export function receiptNumber(d: Date = new Date()): string {
 export function payslipNumber(d: Date = new Date()): string {
   return `PAY-${ym(d)}-${rand()}`;
 }
+
+// Short PayBill account / bank transfer / STK AccountReference printed on an
+// invoice. <= 12 characters (Daraja STK limit) and omits look-alike characters
+// (0/O, 1/I) so parents can type it from an SMS or paper slip without typos.
+const REF_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+export function paymentRef(): string {
+  const bytes = randomBytes(8);
+  let out = "FL";
+  for (const b of bytes) out += REF_ALPHABET[b % REF_ALPHABET.length];
+  return out;
+}

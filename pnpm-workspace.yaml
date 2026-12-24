@@ -8,7 +8,6 @@ overrides:
   "@types/react-dom": 19.3.0
 allowBuilds:
   "@firebase/util": true
-  "@stripe/cli": true
   argon2: true
   esbuild: true
   mongodb-memory-server: true

@@ -37,6 +37,13 @@ import { remarksRouter } from "./modules/gradebook/remarks.routes.js";
 import { notificationsRouter } from "./modules/notifications/notifications.routes.js";
 import { attendanceRouter } from "./modules/attendance/attendance.routes.js";
 import { staffAttendanceRouter } from "./modules/attendance/staff_attendance.routes.js";
+import { feeStructuresRouter } from "./modules/fees/fee_structures.routes.js";
+import { feeInvoicesRouter } from "./modules/fees/fee_invoices.routes.js";
+import {
+  feePaymentsRouter,
+  paymentWebhooksRouter,
+} from "./modules/fees/fee_payments.routes.js";
+import { feePaymentChannelsRouter } from "./modules/fees/fee_payment_channels.routes.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -79,7 +86,6 @@ export function buildApp(env: ServerEnv): Application {
   );
 
   app.use(compression());
-  // Stripe signs the raw body. This route must run before express.json.
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: true, limit: "1mb" }));
   app.use(cookieParser());
@@ -119,6 +125,15 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/exams", examsRouter);
   app.use("/api/v1/grades", gradesRouter);
   app.use("/api/v1/remarks", remarksRouter);
+  app.use("/api/v1/fee-structures", feeStructuresRouter);
+  app.use("/api/v1/finance/fee-structures", feeStructuresRouter);
+  app.use("/api/v1/fee-invoices", feeInvoicesRouter);
+  app.use("/api/v1/fee-payments", feePaymentsRouter);
+  app.use("/api/v1/fee-payment-channels", feePaymentChannelsRouter);
+  // Provider callbacks authenticate via a per-channel secret URL token, not
+  // a user session, so they are mounted outside requireAuth / CSRF checks.
+  app.use("/api/v1/payment-webhooks", paymentWebhooksRouter);
+
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.
   // Phase 4 - finance.
