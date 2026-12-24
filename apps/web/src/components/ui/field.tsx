@@ -4,7 +4,7 @@ import { Label } from "./label";
 
 interface FieldProps {
   label: string;
-  htmlFor: string;
+  htmlFor?: string;
   error?: string | undefined;
   hint?: string;
   className?: string;
