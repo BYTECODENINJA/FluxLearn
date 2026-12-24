@@ -463,17 +463,15 @@ meRouter.get("/sections", async (req, res, next) => {
 
 meRouter.get(
   "/staff-attendance",
-  requireAnyPermission(
-    "staff_attendance:read:own",
-    "staff_attendance:read:all"
-  ),
   validate({ query: dateRangeQuery }),
   async (req, res, next) => {
     try {
       const ctx = req.ctx!;
       const links = await resolveMemberLinks(ctx);
-      if (!links.staffId && !links.teacherId)
-        throw new AppError("NOT_FOUND", "Employee record not found.", 404);
+      if (!links.staffId && !links.teacherId) {
+        res.json(ok({ linked: false, records: [] }));
+        return;
+      }
       const filter: Record<string, unknown> = {
         staffId: links.staffId,
         teacherId: links.teacherId,
@@ -488,7 +486,7 @@ meRouter.get(
         .find(filter)
         .sort({ date: -1 })
         .limit(365);
-      res.json(ok(rows.map((r) => r.toJSON())));
+      res.json(ok({ linked: true, records: rows.map((r) => r.toJSON()) }));
     } catch (err) {
       next(err);
     }
