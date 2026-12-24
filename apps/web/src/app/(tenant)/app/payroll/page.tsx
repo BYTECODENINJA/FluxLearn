@@ -154,7 +154,7 @@ const structureCols: Column<SalaryStructureRow>[] = [
 
 function StructuresTab() {
   const qc = useQueryClient();
-  const structures = usePagedList<SalaryStructureRow[]>(
+  const structures = usePagedList<SalaryStructureRow>(
     "salary-structures",
     "/salary-structures"
   );
@@ -354,7 +354,7 @@ function RunsTab() {
   const can = useCan();
   const canPay = can("salary:pay");
   const [markingPaid, setMarkingPaid] = useState<SalaryRecordRow | null>(null);
-  const runs = usePagedList<SalaryRecordRow[]>(
+  const runs = usePagedList<SalaryRecordRow>(
     "salary-records",
     "/salary-records"
   );
