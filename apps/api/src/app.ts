@@ -141,6 +141,7 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/salary-records", salaryRecordsRouter);
   app.use("/api/v1/dashboard", dashboardRouter);
   app.use("/api/v1/reports", reportsRouter);
+  app.use("/api/v1/notifications", notificationsRouter);
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.
   // Phase 4 - finance.
