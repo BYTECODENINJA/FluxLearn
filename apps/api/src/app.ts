@@ -44,6 +44,8 @@ import {
   paymentWebhooksRouter,
 } from "./modules/fees/fee_payments.routes.js";
 import { feePaymentChannelsRouter } from "./modules/fees/fee_payment_channels.routes.js";
+import { salaryStructuresRouter } from "./modules/payroll/salary_structures.routes.js";
+import { salaryRecordsRouter } from "./modules/payroll/salary_records.routes.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -133,6 +135,8 @@ export function buildApp(env: ServerEnv): Application {
   // Provider callbacks authenticate via a per-channel secret URL token, not
   // a user session, so they are mounted outside requireAuth / CSRF checks.
   app.use("/api/v1/payment-webhooks", paymentWebhooksRouter);
+  app.use("/api/v1/salary-structures", salaryStructuresRouter);
+  app.use("/api/v1/salary-records", salaryRecordsRouter);
 
   // Phase 2 - tenant academic + people surfaces.
   // Phase 3 - attendance, exams, grades, remarks.
