@@ -18,7 +18,6 @@ import {
 import { api, ApiError } from "@/lib/api_client";
 import { schemaResolver, errorMessage } from "@/lib/form";
 import { formatCurrency, formatDate } from "@/lib/format";
-import { redirectToInvoiceCheckout } from "@/lib/fee_checkout";
 import { apiFileUrl } from "@/lib/me_data";
 import { useCan } from "@/components/permissions/can";
 import { FormDrawer } from "@/components/layout/form_drawer";
@@ -35,7 +34,7 @@ import {
   PersonSearch,
   type PickedPerson,
 } from "@/components/operations/person_search";
-import { FileDown, Plus, CreditCard, Pencil } from "lucide-react";
+import { FileDown, Plus, Pencil } from "lucide-react";
 
 type Tab = "structures" | "invoices" | "payments";
 interface YearRow {
@@ -139,7 +138,6 @@ export default function FeesPage() {
   const [generateOpen, setGenerateOpen] = useState(false);
   const [paymentOpen, setPaymentOpen] = useState(false);
   const [pickedStudent, setPickedStudent] = useState<PickedPerson | null>(null);
-  const [checkoutId, setCheckoutId] = useState<string | null>(null);
   const [classId, setClassId] = useState("");
 
   useEffect(() => {
@@ -328,17 +326,6 @@ export default function FeesPage() {
       shouldValidate: true,
     });
   };
-  const startCheckout = async (id: string) => {
-    setCheckoutId(id);
-    try {
-      await redirectToInvoiceCheckout(id);
-    } catch (e) {
-      toast.error(
-        errorMessage(e, "Online checkout is not available right now.")
-      );
-      setCheckoutId(null);
-    }
-  };
 
   const structureCols: Column<StructureRow>[] = [
     {
@@ -432,14 +419,6 @@ export default function FeesPage() {
                   onClick={() => beginPayment(r)}
                 >
                   Record
-                </Button>
-                <Button
-                  size="sm"
-                  onClick={() => void startCheckout(r._id)}
-                  disabled={checkoutId !== null}
-                >
-                  <CreditCard />
-                  {checkoutId === r._id ? "Opening…" : "Pay"}
                 </Button>
               </>
             ) : null}

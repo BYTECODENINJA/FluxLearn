@@ -1,16 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { CreditCard, FileDown } from "lucide-react";
-import { toast } from "sonner";
+import { FileDown } from "lucide-react";
 import { api } from "@/lib/api_client";
 import {
   apiFileUrl,
   type InvoiceItem,
   type StudentFees as Fees,
 } from "@/lib/me_data";
-import { errorMessage } from "@/lib/form";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { DataCard, EmptyState } from "@/components/data/data_card";
@@ -18,40 +15,14 @@ import { SimpleTable, type Column } from "@/components/data/simple_table";
 import { StatTile } from "@/components/records/stat_tile";
 import { StatusPill } from "@/components/records/status_pil";
 
-export function StudentFees({
-  studentId,
-  returnTo,
-}: {
-  studentId: string;
-  /** Where Stripe sends the payer back (validated by the API). */
-  returnTo: "my-fees" | "child" | "fees";
-}) {
+export function StudentFees({ studentId }: { studentId: string }) {
   const q = useQuery({
     queryKey: ["student-record", studentId, "fees"],
     queryFn: () => api.get<Fees>(`/student-records/${studentId}/fees`),
   });
-  const [paying, setPaying] = useState<string | null>(null);
   const money = (n: number) =>
     formatCurrency(n, q.data?.locale, q.data?.currency);
   const today = new Date().toISOString().slice(0, 10);
-
-  async function pay(invoice: InvoiceItem) {
-    setPaying(invoice._id);
-    try {
-      const session = await api.post<{ id: string; url: string | null }>(
-        `/student-records/${studentId}/invoices/${invoice._id}/checkout`,
-        { returnTo }
-      );
-      if (!session.url)
-        throw new Error("Stripe did not return a payment page.");
-      window.location.assign(session.url);
-    } catch (err) {
-      toast.error(
-        errorMessage(err, "Online payment is not available right now.")
-      );
-      setPaying(null);
-    }
-  }
 
   const invoiceColumns: Column<InvoiceItem>[] = [
     {
@@ -90,18 +61,7 @@ export function StudentFees({
     {
       key: "actions",
       header: "",
-      render: (r) =>
-        q.data?.canPay &&
-        (r.status === "pending" || r.status === "partial") &&
-        r.remaining > 0 ? (
-          <Button
-            size="sm"
-            onClick={() => void pay(r)}
-            disabled={paying !== null}
-          >
-            <CreditCard /> {paying === r._id ? "Opening…" : "Pay online"}
-          </Button>
-        ) : null,
+      render: () => null,
     },
   ];
 

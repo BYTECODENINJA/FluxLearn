@@ -48,6 +48,9 @@ import { salaryStructuresRouter } from "./modules/payroll/salary_structures.rout
 import { salaryRecordsRouter } from "./modules/payroll/salary_records.routes.js";
 import { dashboardRouter } from "./modules/dashboard/dashboard.routes.js";
 import { reportsRouter } from "./modules/reports/reports.routes.js";
+import { meRouter } from "./modules/me/me.routes.js";
+import { membersRouter } from "./modules/members/members.routes.js";
+import { studentRecordsRouter } from "./modules/student_records/student_records.routes.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -142,9 +145,10 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/dashboard", dashboardRouter);
   app.use("/api/v1/reports", reportsRouter);
   app.use("/api/v1/notifications", notificationsRouter);
-  // Phase 2 - tenant academic + people surfaces.
-  // Phase 3 - attendance, exams, grades, remarks.
-  // Phase 4 - finance.
+  app.use("/api/v1/me", meRouter);
+  app.use("/api/v1/members", membersRouter);
+  app.use("/api/v1/student-records", studentRecordsRouter);
+
   // Phase 5 - reports, notifications, audit log, dashboard.
   // modules.
 
