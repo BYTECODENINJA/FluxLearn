@@ -23,3 +23,5 @@ export * from "./attendance.js";
 export * from "./exam.js";
 export * from "./grade.js";
 export * from "./remark.js";
+export * from "./fee.js";
+export * from "./payroll.js";

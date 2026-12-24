@@ -6,3 +6,5 @@ export * from "./academics";
 export * from "./people";
 export * from "./attendance";
 export * from "./gradebook";
+export * from "./finance";
+export * from "./payroll";

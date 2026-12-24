@@ -20,11 +20,12 @@
   },
   "dependencies": {
     "@fluxlearn/config": "workspace:*",
+    "@fluxlearn/db": "workspace:*",
     "@fluxlearn/types": "workspace:*",
     "@fluxlearn/ui": "workspace:*",
     "@fluxlearn/validation": "workspace:*",
-    "@fluxlearn/db": "workspace:*",
     "@imagekit/nodejs": "^7.15.0",
+    "@react-pdf/renderer": "^4.9.2",
     "argon2": "^0.45.2",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",

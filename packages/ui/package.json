@@ -7,7 +7,7 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./pdf-tokens": "./src/pdf-tokens.ts",
+    "./pdf_tokens": "./src/pdf_tokens.ts",
     "./utils/cn": "./src/utils/cn.ts"
   },
   "scripts": {
