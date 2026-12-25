@@ -10,7 +10,7 @@ import { type Route } from "next";
 export const metadata = pageMetadata({
   title: "Pricing",
   description:
-    "Schola pricing follows active students. Early access is free, Growth is $1.50 per student each month, and staff and parents are not a seat.",
+    "fluxlearn pricing follows active students. Early access is free, Growth is $1.50 per student each month, and staff and parents are not a seat.",
   path: "/pricing",
 });
 
@@ -147,10 +147,10 @@ const breadcrumbLd = {
 const offerLd = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "Schola",
+  name: "fluxlearn",
   description:
     "School desk priced per active student. Staff and parents are not a seat.",
-  brand: { "@type": "Brand", name: "Schola" },
+  brand: { "@type": "Brand", name: "fluxlearn" },
   offers: [
     {
       "@type": "Offer",
@@ -321,7 +321,7 @@ export default function PricingPage() {
         <div className="mt-4 overflow-x-auto lg:mt-8">
           <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-left">
             <caption className="sr-only">
-              Schola plans compared by feature
+              fluxlearn plans compared by feature
             </caption>
             <thead>
               <tr>
