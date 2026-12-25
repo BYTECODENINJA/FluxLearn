@@ -29,7 +29,7 @@ export default [
     // a file-level eslint-disable: pre-commit lints from the repo root, and
     // that config does not load eslint-plugin-react, so naming the rule there
     // is itself an error.
-    files: ["src/components/marketing/hero-scene.tsx"],
+    files: ["src/components/marketing/hero_scene.tsx"],
     rules: {
       "react/no-unknown-property": "off",
     },
