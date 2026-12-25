@@ -51,6 +51,8 @@ import { reportsRouter } from "./modules/reports/reports.routes.js";
 import { meRouter } from "./modules/me/me.routes.js";
 import { membersRouter } from "./modules/members/members.routes.js";
 import { studentRecordsRouter } from "./modules/student_records/student_records.routes.js";
+import { timetableRouter } from "./modules/operations/timetable.routes.js";
+import { leaveRouter } from "./modules/operations/leave.routes.js";
 
 export function buildApp(env: ServerEnv): Application {
   const app = express();
@@ -148,6 +150,9 @@ export function buildApp(env: ServerEnv): Application {
   app.use("/api/v1/me", meRouter);
   app.use("/api/v1/members", membersRouter);
   app.use("/api/v1/student-records", studentRecordsRouter);
+  app.use("/api/v1/daily/timetable", timetableRouter);
+  app.use("/api/v1/daily/leave", leaveRouter);
+  app.use("/api/v1/attendance", attendanceRouter);
 
   // Phase 5 - reports, notifications, audit log, dashboard.
   // modules.

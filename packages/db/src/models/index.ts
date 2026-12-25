@@ -25,3 +25,5 @@ export * from "./grade.js";
 export * from "./remark.js";
 export * from "./fee.js";
 export * from "./payroll.js";
+export * from "./leave.js";
+export * from "./timetable.js";
