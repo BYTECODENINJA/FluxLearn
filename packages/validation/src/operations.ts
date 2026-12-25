@@ -96,8 +96,8 @@ const admissionShape = z
     gender: z
       .enum(["male", "female", "other", "unspecified"])
       .default("unspecified"),
-    dateOfBirth: dateOnly.optional(),
-    address: z.string().trim().max(240).optional(),
+    dateOfBirth: dateOnly.nullable().optional(),
+    address: z.string().trim().max(240).nullable().optional(),
     previousSchool: z.string().trim().max(120).optional().default(""),
     guardianFirstName: z.string().trim().min(1).max(80),
     guardianLastName: z.string().trim().min(1).max(80),
@@ -108,7 +108,10 @@ const admissionShape = z
       .union([email, z.literal("")])
       .optional()
       .default(""),
-    guardianPhone: z.union([phone, z.literal("")]).optional(),
+    guardianPhone: z
+      .union([phone, z.literal("")])
+      .nullable()
+      .optional(),
     notes: z.string().trim().max(2000).optional().default(""),
   })
   .strict();

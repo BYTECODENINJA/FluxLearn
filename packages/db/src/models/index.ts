@@ -27,3 +27,5 @@ export * from "./fee.js";
 export * from "./payroll.js";
 export * from "./leave.js";
 export * from "./timetable.js";
+export * from "./admision.js";
+export * from "./library.js";
