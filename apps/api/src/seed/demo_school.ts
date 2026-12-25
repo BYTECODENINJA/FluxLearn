@@ -12,7 +12,7 @@ import { Types } from "mongoose";
 import type { AttendanceStatus } from "@fluxlearn/db";
 import type { Role as RoleKey } from "@fluxlearn/types/roles";
 
-export const DEMO_DEFAULT_PASSWORD = "fluxlearn@2026";
+export const DEMO_DEFAULT_PASSWORD = "Fluxlearn@2026";
 export const DEMO_SCHOOL_NAME = "Greenfield International School";
 export const DEMO_SCHOOL_EMAIL = "admin@greenfield.example";
 export const DEMO_SUPER_ADMIN_EMAIL = "superadmin@fluxlearn.example";
@@ -220,6 +220,7 @@ export interface SeedFeeInvoice extends Tenant {
   feeStructureId: Id;
   periodKey: string;
   invoiceNumber: string;
+  paymentRef: string;
   lines: { name: string; amount: number }[];
   totalAmount: number;
   amountPaid: number;
@@ -1550,13 +1551,15 @@ export function buildDemoDataset({
               : 0;
       const total = structure.totalAmount;
       const paid = money(total * paidShare);
+      const seq = ++invoiceSeq;
       const invoice: SeedFeeInvoice = {
         ...tenant(),
         studentId: s._id,
         academicYearId: currentYear._id,
         feeStructureId: structure._id,
         periodKey,
-        invoiceNumber: `INV-${ym(year, month)}-${(++invoiceSeq).toString(16).toUpperCase().padStart(6, "0")}`,
+        invoiceNumber: `INV-${ym(year, month)}-${seq.toString(16).toUpperCase().padStart(6, "0")}`,
+        paymentRef: `FL${seq.toString(36).toUpperCase().padStart(8, "0")}`,
         lines: structure.items.map((it) => ({
           name: it.name,
           amount: it.amount,
