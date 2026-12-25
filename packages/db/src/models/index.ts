@@ -29,3 +29,5 @@ export * from "./leave.js";
 export * from "./timetable.js";
 export * from "./admision.js";
 export * from "./library.js";
+export * from "./transport.js";
+export * from "./hostel.js";

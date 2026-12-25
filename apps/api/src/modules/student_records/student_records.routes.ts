@@ -19,10 +19,16 @@ import {
   Exam,
   FeeInvoice,
   FeePayment,
+  HostelAllocation,
+  HostelRoom,
+  LibraryBook,
+  LibraryLoan,
   Parent,
   Remark,
   School,
   Student,
+  TransportAssignment,
+  TransportRoute,
   User,
 } from "@fluxlearn/db";
 import {
@@ -130,15 +136,80 @@ studentRecordsRouter.get(
   }
 );
 
-// STAGED - the bus route, hostel bed and library loans arrive with the
-// operations modules. Until then a student has none of them.
 studentRecordsRouter.get(
   "/:id/services",
   validate({ params: studentRecordParams }),
   async (req, res, next) => {
     try {
-      await load(req, "profile");
-      res.json(ok({ transport: null, hostel: null, loans: [] }));
+      const { ctx, student } = await load(req, "profile");
+      const [transportAssignment, hostelAllocation, loanRows] =
+        await Promise.all([
+          withTenant(TransportAssignment, ctx).findOne({
+            studentId: student._id,
+          }),
+          withTenant(HostelAllocation, ctx).findOne({
+            studentId: student._id,
+            vacatedAt: null,
+          }),
+          withTenant(LibraryLoan, ctx)
+            .find({ studentId: student._id, returnedAt: null })
+            .sort({ dueAt: 1 })
+            .limit(50),
+        ]);
+
+      const [route, room, books] = await Promise.all([
+        transportAssignment
+          ? withTenant(TransportRoute, ctx).findById(
+              transportAssignment.routeId.toString()
+            )
+          : null,
+        hostelAllocation
+          ? withTenant(HostelRoom, ctx).findById(
+              hostelAllocation.roomId.toString()
+            )
+          : null,
+        loanRows.length > 0
+          ? withTenant(LibraryBook, ctx)
+              .find({ _id: { $in: loanRows.map((l) => l.bookId) } })
+              .select("title")
+          : [],
+      ]);
+      const bookTitle = new Map(books.map((b) => [b._id.toString(), b.title]));
+      const now = new Date();
+      const stop = route?.stops.find(
+        (s) => s.name === transportAssignment!.stopName
+      );
+      res.json(
+        ok({
+          transport:
+            route && transportAssignment
+              ? {
+                  route: route.name,
+                  vehicleNumber: route.vehicleNumber,
+                  driverName: route.driverName,
+                  driverPhone: route.driverPhone,
+                  stop: transportAssignment.stopName || null,
+                  pickupTime: stop?.time || null,
+                }
+              : null,
+          hostel:
+            room && hostelAllocation
+              ? {
+                  building: room.building,
+                  roomNumber: room.roomNumber,
+                  floor: room.floor,
+                  since: hostelAllocation.allocatedAt.toISOString(),
+                }
+              : null,
+          loans: loanRows.map((l) => ({
+            _id: l._id.toString(),
+            bookId: l.bookId.toString(),
+            title: bookTitle.get(l.bookId.toString()) ?? "Removed book",
+            dueAt: l.dueAt.toISOString(),
+            overdue: l.dueAt < now,
+          })),
+        })
+      );
     } catch (err) {
       next(err);
     }
