@@ -14,7 +14,7 @@
     "test:watch": "vitest",
     "grant-role": "tsx src/jobs/grant_role.ts",
     "sync-role-keys": "tsx src/jobs/sync_role_keys.ts",
-    "seed:demo": "tsx src/jobs/seed-demo.ts",
+    "seed:demo": "tsx src/jobs/seed_demo.ts",
     "build:vercel": "node scripts/build-vercel.mjs"
   },
   "dependencies": {
