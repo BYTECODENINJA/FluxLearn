@@ -15,7 +15,7 @@ function adsenseClient(value: string | undefined): string {
 
 export const env = {
   APP_NAME: pick(process.env.NEXT_PUBLIC_APP_NAME, "fluxlearn"),
-  APP_URL: pick(process.env.NEXT_PUBLIC_APP_URL, "https://reactbd.com"),
+  APP_URL: pick(process.env.NEXT_PUBLIC_APP_URL, "https://fluxlearn.com"),
   // Relative path - next.config.ts rewrites /api/* to the API server. Keeps
   // cookies first-party. To talk to a remote API set NEXT_PUBLIC_API_BASE_URL
   // to the full URL (and update CORS).

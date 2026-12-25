@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // `||` (not `??`): env files leave unset keys as "" - treat blank as unset.
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://reactbd.com";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://fluxlearn.com";
 // In production the API mounts at /api/v1 on the same host.
 // In dev it runs on localhost:8000; we proxy /api/* through Next so the
 // browser sees the API as same-origin. That makes session cookies

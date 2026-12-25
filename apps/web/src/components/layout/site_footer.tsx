@@ -106,20 +106,20 @@ export function SiteFooter() {
                 <ul className="mt-3 space-y-2.5 text-sm">
                   <li>
                     <a
-                      href="mailto:hello@reactbd.com"
+                      href="mailto:hello@fluxlearn.com"
                       className="text-muted-foreground hover:text-foreground inline-flex items-start gap-2 break-words"
                     >
                       <Mail className="size-4 shrink-0" aria-hidden />
-                      hello@reactbd.com
+                      hello@fluxlearn.com
                     </a>
                   </li>
                   <li>
                     <a
-                      href="mailto:support@reactbd.com"
+                      href="mailto:support@fluxlearn.com"
                       className="text-muted-foreground hover:text-foreground inline-flex items-start gap-2 break-words"
                     >
                       <Mail className="size-4 shrink-0" aria-hidden />
-                      support@reactbd.com
+                      support@fluxlearn.com
                     </a>
                   </li>
                 </ul>

@@ -181,7 +181,7 @@ export function SignupForm() {
             type="email"
             inputMode="email"
             autoComplete="email"
-            placeholder="fluxlearn@reactbd.com"
+            placeholder="fluxlearn@fluxlearn.com"
             className="h-11 rounded-xl"
             {...form.register("contactEmail")}
           />
@@ -261,7 +261,7 @@ export function SignupForm() {
             id="admin.email"
             type="email"
             autoComplete="email"
-            placeholder="fluxlearn@reactbd.com"
+            placeholder="fluxlearn@fluxlearn.com"
             className="h-11 rounded-xl"
             {...form.register("admin.email")}
           />

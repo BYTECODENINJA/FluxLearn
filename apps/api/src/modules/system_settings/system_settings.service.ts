@@ -19,7 +19,7 @@ interface RequestMeta {
 const DEFAULTS: Record<SystemSettingCategory, Record<string, unknown>> = {
   branding: {
     platformName: "fluxlearn",
-    supportEmail: "support@https://reactbd.com",
+    supportEmail: "support@https://fluxlearn.com",
     logoUrl: null,
   },
   locale: {

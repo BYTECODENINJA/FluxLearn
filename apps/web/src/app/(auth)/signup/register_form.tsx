@@ -142,7 +142,7 @@ export function RegisterForm() {
           type="email"
           inputMode="email"
           autoComplete="email"
-          placeholder="fluxlearn@reactbd.com"
+          placeholder="fluxlearn@fluxlearn.com"
           className="h-11 rounded-xl"
           {...form.register("email")}
         />

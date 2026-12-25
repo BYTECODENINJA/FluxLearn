@@ -22,7 +22,7 @@ function layout(title: string, body: string): string {
     <h1 style="font-size:20px; margin: 0 0 16px;">${escape(title)}</h1>
     <div style="font-size:14px; line-height:1.6; color:#333;">${body}</div>
     <hr style="border:none; border-top: 1px solid #eee; margin: 24px 0;">
-    <div style="font-size:12px; color:#888;">© ${new Date().getFullYear()} fluxlearn · <a href="${appUrl()}" style="color:#3457D5">://reactbd.com</a></div>
+    <div style="font-size:12px; color:#888;">© ${new Date().getFullYear()} fluxlearn · <a href="${appUrl()}" style="color:#3457D5">://fluxlearn.com</a></div>
   </div>
 </body></html>`;
 }

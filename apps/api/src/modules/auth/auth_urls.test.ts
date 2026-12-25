@@ -32,30 +32,30 @@ describe("oauth urls", () => {
       buildAuthorizeUrl({
         provider: "facebook",
         clientId: "fb",
-        redirectUri: oauthRedirectUri("https://reactbd.com", "facebook"),
+        redirectUri: oauthRedirectUri("https://fluxlearn.com", "facebook"),
         state: "abc",
         challenge: "unused",
       })
     );
     expect(url.hostname).toBe("facebook.com");
     expect(url.searchParams.get("redirect_uri")).toBe(
-      "https://reactbd.com/api/v1/auth/oauth/facebook/callback"
+      "https://fluxlearn.com/api/v1/auth/oauth/facebook/callback"
     );
     expect(url.searchParams.get("scope")).toBe("email,public_profile");
   });
 
   it("keeps localhost and the production host, and drops any other origin", () => {
     expect(
-      resolveOAuthOrigin("http://localhost:3000", "https://reactbd.com")
+      resolveOAuthOrigin("http://localhost:3000", "https://fluxlearn.com")
     ).toBe("http://localhost:3000");
     expect(
-      resolveOAuthOrigin("https://reactbd.com/login", "http://localhost:3000")
-    ).toBe("https://reactbd.com");
+      resolveOAuthOrigin("https://fluxlearn.com/login", "http://localhost:3000")
+    ).toBe("https://fluxlearn.com");
     expect(
       resolveOAuthOrigin("https://evil.example", "http://localhost:3000")
     ).toBe("http://localhost:3000");
-    expect(resolveOAuthOrigin(undefined, "https://reactbd.com")).toBe(
-      "https://reactbd.com"
+    expect(resolveOAuthOrigin(undefined, "https://fluxlearn.com")).toBe(
+      "https://fluxlearn.com"
     );
   });
 });
