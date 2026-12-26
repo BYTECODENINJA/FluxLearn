@@ -94,7 +94,7 @@ export const SAMPLE_SCHOOLS = [
     _id: "sample-school-1",
     name: "North Ridge School",
     type: "k12",
-    contactEmail: "schola@reactbd.com",
+    contactEmail: "fluxlearn@reactbd.com",
     expectedStudentCount: 420,
     status: "pending_approval" as const,
     createdAt: isoDaysAgo(1),

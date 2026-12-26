@@ -233,7 +233,7 @@ export function SignupForm() {
             <Input
               id="admin.firstName"
               autoComplete="given-name"
-              placeholder="Noor"
+              placeholder="John"
               className="h-11 rounded-xl"
               {...form.register("admin.firstName")}
             />
@@ -246,7 +246,7 @@ export function SignupForm() {
             <Input
               id="admin.lastName"
               autoComplete="family-name"
-              placeholder="Mohammad"
+              placeholder="Doe"
               className="h-11 rounded-xl"
               {...form.register("admin.lastName")}
             />
